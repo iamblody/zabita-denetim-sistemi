@@ -1,0 +1,6 @@
+<div class="row g-4">
+<div class="col-md-3"><div class="card"><div class="card-body"><small>Toplam İşletme</small><h2><%= stats.business_count || 0 %></h2></div></div></div>
+<div class="col-md-3"><div class="card"><div class="card-body"><small>Toplam Denetim</small><h2><%= stats.inspection_count || 0 %></h2></div></div></div>
+<div class="col-md-3"><div class="card"><div class="card-body"><small>Bu Ay Denetim</small><h2><%= stats.month_inspections || stats.month_count || 0 %></h2></div></div></div>
+</div>
+<div class="card mt-4"><div class="card-header">Son Denetimler</div><div class="card-body"><div class="table-responsive"><table class="table"><thead><tr><th>İşletme</th><th>Tarih</th><th>Puan</th><th>Durum</th></tr></thead><tbody><% latestInspections.forEach(item => { %><tr><td><%= item.business_name %></td><td><%= new Date(item.inspection_date).toLocaleString('tr-TR') %></td><td><%= item.ai_score ?? '-' %></td><td><%= item.ai_status ?? '-' %></td></tr><% }) %></tbody></table></div></div></div>

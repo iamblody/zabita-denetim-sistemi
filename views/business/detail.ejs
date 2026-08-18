@@ -1,0 +1,28 @@
+<div class="card">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start gap-3">
+            <div>
+                <h2><%= business.business_name %></h2>
+                <p class="text-muted mb-1"><%= business.district_name || '-' %> · <%= business.type_name || '-' %></p>
+                <p class="mb-1"><strong>Sahibi:</strong> <%= business.owner_name %> <%= business.owner_surname %></p>
+                <p class="mb-1"><strong>Telefon:</strong> <%= business.phone || '-' %></p>
+                <p class="mb-1"><strong>Vergi No:</strong> <%= business.tax_number || '-' %></p>
+                <p class="mb-0"><strong>Adres:</strong> <%= business.address || '-' %></p>
+            </div>
+            <span class="badge <%= business.is_active ? 'text-bg-success' : 'text-bg-secondary' %>"><%= business.is_active ? 'Aktif' : 'Pasif' %></span>
+        </div>
+        <div class="mt-4 d-flex flex-wrap gap-2">
+            <% if (business.is_active) { %>
+            <a href="/admin/inspection/create/<%= business.id %>" class="btn btn-primary">Denetim Başlat</a>
+            <% } %>
+            <a href="/admin/business/<%= business.id %>/edit" class="btn btn-outline-warning">Düzenle</a>
+            <a href="/admin/business" class="btn btn-light">Geri</a>
+        </div>
+        <% if (inspection) { %>
+            <hr>
+            <h5>Son Denetim</h5>
+            <p class="mb-1"><strong>Tarih:</strong> <%= new Date(inspection.inspection_date).toLocaleString('tr-TR') %></p>
+            <p class="mb-0"><strong>Puan:</strong> <%= inspection.ai_score ?? '-' %> / 10 · <%= inspection.ai_status ?? '-' %></p>
+        <% } %>
+    </div>
+</div>

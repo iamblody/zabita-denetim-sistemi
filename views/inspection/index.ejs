@@ -1,0 +1,5 @@
+<div class="d-flex justify-content-between align-items-center mb-3"><h2>Denetimler</h2></div>
+<div class="card"><div class="card-body"><div class="table-responsive"><table class="table table-hover align-middle"><thead><tr><th>İşletme</th><th>Tarih</th><th>Puan</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>
+<% if (!inspections.length) { %><tr><td colspan="5" class="text-center">Henüz denetim yok.</td></tr><% } else { inspections.forEach(item => { %>
+<tr><td><strong><%= item.business_name %></strong></td><td><%= new Date(item.inspection_date).toLocaleString('tr-TR') %></td><td><%= item.ai_score ?? '-' %> / 10</td><td><%= item.ai_status ?? '-' %></td><td class="d-flex gap-1"><a class="btn btn-sm btn-outline-primary" href="/admin/inspection/<%= item.id %>">Detay</a><a class="btn btn-sm btn-outline-warning" href="/admin/inspection/<%= item.id %>/edit">Düzenle</a><form action="/admin/inspection/<%= item.id %>/delete" method="POST" onsubmit="return confirm('Bu denetim silinsin mi?')"><button class="btn btn-sm btn-outline-danger">Sil</button></form></td></tr>
+<% }) } %></tbody></table></div></div></div>

@@ -1,0 +1,16 @@
+<div class="card"><div class="card-header"><h3 class="card-title"><%= inspection ? 'Denetimi Düzenle - ' + business.business_name : 'Denetim Başlat - ' + business.business_name %></h3></div>
+<form action="<%= inspection ? '/admin/inspection/' + inspection.id + '/edit' : '/admin/inspection/create' %>" method="POST" enctype="multipart/form-data">
+<input type="hidden" name="business_id" value="<%= business.id %>">
+<div class="card-body">
+<div class="mb-4"><label class="form-label">Zabıta Açıklaması</label><textarea name="officer_note" class="form-control" rows="6" placeholder="Denetim sırasında gözlemlerinizi yazın..." required><%= inspection?.officer_note || '' %></textarea></div>
+<div class="row g-3">
+<% categories.forEach(category => { const current = results.find(item => Number(item.category_id) === Number(category.id)); const value = current ? Number(current.status) : null; %>
+<div class="col-lg-6"><div class="border rounded p-3"><div class="fw-semibold mb-2"><%= category.category_name %></div><div class="btn-group" role="group">
+<input class="btn-check" type="radio" name="criteria[<%= category.id %>]" id="yes_<%= category.id %>" value="1" <%= value === 1 ? 'checked' : '' %> required><label class="btn btn-outline-success" for="yes_<%= category.id %>">EVET</label>
+<input class="btn-check" type="radio" name="criteria[<%= category.id %>]" id="no_<%= category.id %>" value="0" <%= value === 0 ? 'checked' : '' %>><label class="btn btn-outline-danger" for="no_<%= category.id %>">HAYIR</label>
+</div><div class="small text-secondary mt-2">Ağırlık: <%= category.weight %></div></div></div>
+<% }) %>
+</div>
+<% if (!inspection) { %><div class="mt-4"><label class="form-label">Denetim Fotoğrafları</label><input type="file" name="photos" class="form-control" accept="image/jpeg,image/png,image/webp" multiple></div><% } %>
+</div><div class="card-footer d-flex gap-2"><button class="btn btn-primary"><%= inspection ? 'Değişiklikleri Kaydet ve Yeniden Değerlendir' : 'Denetimi Bitir' %></button><a href="/admin/inspection" class="btn btn-light">İptal</a></div>
+</form></div>

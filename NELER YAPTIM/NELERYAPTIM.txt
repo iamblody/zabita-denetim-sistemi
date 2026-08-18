@@ -1,0 +1,163 @@
+GUN 1 - PROJE FIKRININ BELIRLENMESI
+- zabita denetim sistemi fikrini belirledim
+- vatandas ve admin taraflarini planladim
+- projenin temel amacini ve kullanilacak teknolojileri belirledim
+
+GUN 2 - PROJE YAPISININ OLUSTURULMASI
+- node js ve express js projesini olusturdum
+- controllers models routes middlewares ve public klasorlerini hazirladim
+- ejs view yapisini kurup sunucuyu calistirdim
+
+GUN 3 - MYSQL VERITABANI KURULUMU
+- phpmyadmin uzerinden zabita_db veritabanini olusturdum
+- mysql2 ile veritabanina baglanti yaptim
+- database js dosyasini hazirladim
+
+GUN 4 - MVC YAPISI
+- model ve controller yapisini kullanmaya basladim
+- isletme islemlerini Business modeline ayirdim
+- route controller model arasindaki veri akisini test ettim
+
+GUN 5 - ADMIN LOGIN
+- admin giris ekranini hazirladim
+- kullanici adi ve sifre kontrolunu veritabanina bagladim
+- basarili giriste dashboarda yonlendirme yaptim
+
+GUN 6 - SESSION VE YETKI KONTROLU
+- express session yapisini kurdum
+- auth middleware ile admin sayfalarini korudum
+- cikis yapildiginda sessionu sonlandirdim
+
+GUN 7 - ADMIN PANELI TASARIMI
+- sidebar ve navbar yapisini hazirladim
+- dashboard ekranini olusturdum
+- admin panelinde ortak renk ve tasarim kullandim
+
+GUN 8 - ISLETME EKLEME
+- isletme ekleme formunu hazirladim
+- isletme adi sahibi telefon vergi no ve adres alanlarini ekledim
+- form verilerini controller ve model tarafina bagladim
+
+GUN 9 - ISLETMELERIN KAYDEDILMESI
+- businesses tablosuna insert sorgusu ekledim
+- yeni isletmelerin veritabanina kaydedilmesini sagladim
+- kayit sonrasi isletme listesine yonlendirme yaptim
+
+GUN 10 - ILCE VE ISLETME TURU
+- districts tablosunu ekledim
+- business_types tablosunu ekledim
+- isletme ekleme ekranina ilce ve tur secimi koydum
+
+GUN 11 - ISLETME LISTESI
+- isletmeleri veritabanindan listeledim
+- ilce ve isletme turunu tabloya ekledim
+- aktif pasif durumunu gosterdim
+
+GUN 12 - ISLETME DUZENLEME VE PASIFLESTIRME
+- isletme duzenleme ekranini ekledim
+- mevcut bilgilerin forma getirilmesini sagladim
+- isletme silmek yerine pasife alma mantigi kullandim
+
+GUN 13 - VATANDAS ANA SAYFASI
+- vatandaslar icin ayri ana sayfa hazirladim
+- arama alanini ana bolum olarak tasarladim
+- admin panelinden farkli ama uyumlu sade bir tasarim kullandim
+
+GUN 14 - VATANDAS ARAMA
+- isletme aramasini veritabanina bagladim
+- kullanici yazarken uygun isletmeleri getirdim
+- arama sonucunu javascript ile ekranda gosterdim
+
+GUN 15 - ISLETME DETAY SAYFASI
+- isletme detay sayfasini hazirladim
+- isletme adi adres telefon ilce ve tur bilgilerini gosterdim
+- denetim bilgileri icin sayfayi uygun hale getirdim
+
+GUN 16 - FILTRELEME
+- vatandas tarafina ilce filtresi ekledim
+- isletme turu filtresi ekledim
+- aktif olmayan isletmelerin vatandas tarafinda gizlenmesini sagladim
+
+GUN 17 - DENETIM VERITABANI
+- inspections tablosunu olusturdum
+- inspection_results tablosunu olusturdum
+- inspection_photos tablosunu olusturdum
+
+GUN 18 - SABIT DENETIM KRITERLERI
+- denetim maddelerini sabit olarak belirledim
+- inspection_categories tablosunu kullandim
+- denetim maddelerinin veritabanindan gelmesini sagladim
+
+GUN 19 - 21 DENETIM MADDESI
+- 21 adet sabit denetim maddesini sisteme ekledim
+- ruhsat yangin tupu hijyen ve temizlik maddelerini ekledim
+- gida ve soguk zincir gibi maddeleri de dahil ettim
+
+GUN 20 - AGIRLIK SISTEMI
+- her kriter icin weight alani kullandim
+- kritik maddelere daha yuksek agirlik verdim
+- daha az kritik maddelere daha dusuk agirlik verdim
+
+GUN 21 - DENETIM EKRANI
+- admin panelinden denetim baslatma ekranini yaptim
+- 21 kriteri evet hayir olarak gosterdim
+- denetim tarihinin otomatik tutulmasini sagladim
+
+GUN 22 - ZABITA NOTU VE FOTOGRAF
+- denetim ekranina buyuk textarea ekledim
+- zabitanin kendi gozlemlerini yazmasini sagladim
+- multer ile coklu fotograf yukleme ekledim
+
+GUN 23 - AGIRLIKLI PUAN HESAPLAMA
+- evet hayir sonuclarina gore temel puan hesapladim
+- kriter agirliklarini puanlamaya dahil ettim
+- puanlamayi 0 ile 10 arasinda olacak sekilde duzenledim
+
+GUN 24 - GEMINI API
+- gemini api entegrasyonunu kurdum
+- api anahtarini env dosyasinda tuttum
+- gemini icin ayri service yapisi olusturdum
+
+GUN 25 - GEMINI VERI AKISI
+- isletme turunu ai verisine ekledim
+- tum kriterleri ve evet hayir sonucunu gonderdim
+- kriter agirliklarini ve zabita notunu da ai istegine ekledim
+
+GUN 26 - AI PUANI VE ACIKLAMASI
+- geminiden 0 ile 10 arasinda puan istedim
+- orta uzunlukta bir degerlendirme metni olusturdum
+- zabita notunun da puana ve yoruma etki etmesini sagladim
+
+GUN 27 - AI SONUCUNUN KAYDI
+- ai score ve ai summary bilgilerini denetime kaydettim
+- ai tarafindan uretilen guclu yonleri ve gelistirme onerilerini kullandim
+- denetim sonunda ai sonucunun otomatik olusmasini sagladim
+
+GUN 28 - DENETIM DUZENLEME VE SILME
+- denetim duzenleme islemini ekledim
+- yanlis denetimlerin silinmesini sagladim
+- duzenleme sonrasinda ai degerlendirmesinin yeniden yapilmasini sagladim
+
+GUN 29 - HATA DUZELTME VE ARAYUZ
+- denetim duzenlemede multipart form hatasini duzelttim
+- multer middlewareini duzenleme routeuna ekledim
+- yatay tasma ve buton gorunumlerini duzelttim
+
+GUN 30 - PROJENIN TAMAMLANMASI
+- admin login ve session sistemini son kez test ettim
+- isletme ve denetim islemlerini bastan sona kontrol ettim
+- vatandas arama detay ve ai degerlendirmesini test ederek projeyi tamamladim
+
+PROJENIN SON DURUMU
+- vatandas ana sayfasi ve isletme arama
+- ilce ve isletme turu filtreleri
+- isletme detay sayfasi
+- admin login ve session
+- isletme ekleme duzenleme pasife alma
+- 21 denetim kriteri
+- evet hayir denetim yapisi
+- kriter agirliklari ve puanlama
+- zabita aciklamasi
+- coklu fotograf yukleme
+- denetim duzenleme ve silme
+- gemini api ile ai degerlendirmesi

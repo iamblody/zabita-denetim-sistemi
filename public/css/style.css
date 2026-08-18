@@ -1,0 +1,359 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Inter',sans-serif;
+}
+
+:root{
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --dark:#0B1220;
+    --white:#ffffff;
+    --border:#e5e7eb;
+    --shadow:0 15px 35px rgba(15,23,42,.08);
+}
+
+body{
+    background:linear-gradient(180deg,#edf2f7,#f8fafc);
+    color:#1e293b;
+    overflow-x:hidden;
+}
+
+.sidebar{
+    width:240px;
+    min-height:100vh;
+    position:fixed;
+    left:0;
+    top:0;
+
+    background:#0B1220;
+
+    border-right:1px solid rgba(255,255,255,.06);
+
+    color:#fff;
+
+    box-shadow:5px 0 20px rgba(0,0,0,.15);
+}
+
+.logo{
+
+    text-align:center;
+
+    padding:35px 20px;
+
+    border-bottom:1px solid rgba(255,255,255,.08);
+
+}
+
+.logo i{
+
+    font-size:42px;
+
+    color:#3B82F6;
+
+}
+
+.logo h3{
+
+    color:white;
+
+    font-size:28px;
+
+    font-weight:800;
+
+    margin-top:15px;
+
+    letter-spacing:2px;
+
+}
+
+.logo small{
+
+    color:#94A3B8;
+
+    font-size:13px;
+
+}
+
+.sidebar a{
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    padding:16px 28px;
+
+    color:#cbd5e1;
+    text-decoration:none;
+
+    transition:.25s;
+
+    border-left:4px solid transparent;
+
+}
+
+.sidebar a:hover{
+
+    background:rgba(255,255,255,.05);
+
+    color:#fff;
+
+    border-left:4px solid var(--primary);
+
+    padding-left:35px;
+
+}
+
+.sidebar a.active{
+
+    background:rgba(37,99,235,.15);
+
+    color:#fff;
+
+    border-left:4px solid var(--primary);
+
+}
+
+.sidebar i{
+
+    width:25px;
+
+    font-size:18px;
+
+}
+
+.flex-grow-1{
+    margin-left:240px;
+    min-height:100vh;
+    min-width:0;
+    width:calc(100% - 240px);
+    overflow-x:hidden;
+}
+
+.topbar{
+
+    height:75px;
+
+    background:rgba(255,255,255,.85);
+
+    backdrop-filter:blur(12px);
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    padding:0 35px;
+
+    box-shadow:0 3px 15px rgba(0,0,0,.05);
+
+    position:sticky;
+
+    top:0;
+
+    z-index:999;
+
+}
+
+.container-fluid{
+    padding:35px;
+    max-width:100%;
+    min-width:0;
+}
+
+.card{
+
+    background:#fff;
+
+    border:none;
+
+    border-radius:22px;
+
+    overflow:hidden;
+
+    box-shadow:var(--shadow);
+
+    transition:.25s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+}
+
+.btn-primary{
+
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+
+    border:none;
+
+    border-radius:14px;
+
+    padding:12px 28px;
+
+    font-weight:600;
+
+    box-shadow:0 15px 30px rgba(37,99,235,.25);
+
+}
+
+.btn-primary:hover{
+
+    transform:translateY(-3px);
+
+    background:linear-gradient(135deg,var(--primary-dark),#1e40af);
+
+}
+
+.table{
+    margin-bottom:0;
+    width:100%;
+}
+
+.table thead{
+
+    background:#EFF6FF;
+
+}
+
+.table th{
+
+    padding:18px;
+
+    font-weight:600;
+
+}
+
+.table td{
+
+    padding:16px;
+
+    vertical-align:middle;
+
+}
+
+.table tbody tr{
+
+    transition:.2s;
+
+}
+
+.table tbody tr:hover{
+
+    background:#f8fafc;
+
+}
+
+.form-control{
+
+    border-radius:12px;
+
+    padding:12px;
+
+    border:1px solid #dbe4ee;
+
+}
+
+.form-control:focus{
+
+    border-color:var(--primary);
+
+    box-shadow:0 0 0 .2rem rgba(37,99,235,.15);
+
+}
+
+.stats-card{
+
+    background:linear-gradient(135deg,#2563eb,#1d4ed8);
+
+    color:white;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.stats-card::after{
+
+    content:"";
+
+    width:150px;
+
+    height:150px;
+
+    border-radius:50%;
+
+    background:rgba(255,255,255,.08);
+
+    position:absolute;
+
+    right:-40px;
+
+    top:-40px;
+
+}
+
+.stats-card i{
+
+    font-size:42px;
+
+}
+
+.stats-card h2{
+
+    font-size:38px;
+
+    font-weight:700;
+
+    margin-top:15px;
+
+}
+
+.stats-card p{
+
+    opacity:.85;
+
+    margin:0;
+
+}
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#94a3b8;
+
+    border-radius:10px;
+
+}
+.table-responsive{
+    width:100%;
+    overflow-x:auto;
+}
+
+.actions-cell{
+    white-space:nowrap;
+    width:230px;
+}
+
+.actions-cell .btn{
+    margin-right:4px;
+}
+
+.actions-cell .btn:last-child{
+    margin-right:0;
+}
+

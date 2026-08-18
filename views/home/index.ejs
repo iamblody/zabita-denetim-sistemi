@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Güvenli İşletme Sorgulama</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
+    <div class="container">
+        <a class="navbar-brand" href="/"><img src="/img/logo.png" alt="Logo" class="home-logo"></a>
+        <div class="ms-auto"><a href="/admin/login" class="btn btn-primary">Zabıta Girişi</a></div>
+    </div>
+</nav>
+
+<section class="home-hero py-5">
+    <div class="container py-5">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <span class="badge text-bg-primary mb-3">Gaziantep Büyükşehir Belediyesi</span>
+                <h1 class="display-4 fw-bold">Güvenli İşletme Sorgulama</h1>
+                <p class="lead text-secondary">Denetimi yapılmış işletmeleri, son denetim sonuçlarını ve değerlendirme puanlarını görüntüleyin.</p>
+                <div class="search-wrap mt-4" id="searchWrap">
+                    <div class="input-group input-group-lg shadow-sm">
+                        <span class="input-group-text bg-white"><i class="bi bi-search"></i></span>
+                        <input id="searchInput" type="text" class="form-control border-start-0" placeholder="İşletme adı yazın..."><button id="searchButton" class="btn btn-primary">Ara</button>
+                    </div>
+                    <div id="searchResult" class="search-result"></div>
+                </div>
+                <div class="row g-3 mt-4">
+                    <div class="col-6 col-md-3"><div class="stat-mini"><strong><%= stats.business_count %></strong><span>İşletme</span></div></div>
+                    <div class="col-6 col-md-3"><div class="stat-mini"><strong><%= stats.inspection_count %></strong><span>Denetim</span></div></div>
+                                        <div class="col-6 col-md-3"><div class="stat-mini"><strong><%= stats.month_inspections %></strong><span>Bu Ay</span></div></div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="hero-card shadow-sm">
+                    <h5 class="mb-3">Son Denetlenen İşletmeler</h5>
+                    <% if (businesses.length === 0) { %>
+                        <div class="text-secondary">Henüz denetlenen işletme bulunmuyor.</div>
+                    <% } else { businesses.forEach(item => { %>
+                        <a href="/business/<%= item.id %>" class="latest-item">
+                            <div><strong><%= item.business_name %></strong><small><%= item.district_name || "" %> · <%= item.type_name || "" %></small></div>
+                            <div class="score-pill"><%= item.ai_score ?? "-" %></div>
+                        </a>
+                    <% }) } %>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <h2 class="fw-bold">İşletmeleri filtreleyerek arayın</h2>
+                <p class="text-secondary">İşletme adı, ilçe ve işletme türüne göre sonuçları daraltabilirsiniz.</p>
+                <div class="row g-3">
+                    <div class="col-md-6"><select id="districtFilter" class="form-select"><option value="">Tüm İlçeler</option><% districts.forEach(item => { %><option value="<%= item.id %>"><%= item.district_name %></option><% }) %></select></div>
+                    <div class="col-md-6"><select id="typeFilter" class="form-select"><option value="">Tüm İşletme Türleri</option><% businessTypes.forEach(item => { %><option value="<%= item.id %>"><%= item.type_name %></option><% }) %></select></div>
+                </div>
+                <div id="filterResults" class="mt-4"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script src="/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<div class="card">
+    <div class="card-header"><h3 class="card-title"><%= business ? 'İşletme Düzenle' : 'İşletme Ekle' %></h3></div>
+    <form action="<%= business ? '/admin/business/' + business.id + '/edit' : '/admin/business/create' %>" method="POST">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label">İşletme Adı</label>
+                    <input type="text" class="form-control" name="business_name" value="<%= business?.business_name || '' %>" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">İlçe</label>
+                    <select class="form-select" name="district_id" required>
+                        <option value="">Seçiniz</option>
+                        <% districts.forEach(district => { %>
+                            <option value="<%= district.id %>" <%= Number(business?.district_id) === Number(district.id) ? 'selected' : '' %>><%= district.district_name %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">İşletme Türü</label>
+                    <select class="form-select" name="business_type_id" required>
+                        <option value="">Seçiniz</option>
+                        <% businessTypes.forEach(type => { %>
+                            <option value="<%= type.id %>" <%= Number(business?.business_type_id) === Number(type.id) ? 'selected' : '' %>><%= type.type_name %></option>
+                        <% }) %>
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Telefon</label>
+                    <input type="text" class="form-control" name="phone" value="<%= business?.phone || '' %>">
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">İşletme Sahibinin Adı</label>
+                    <input type="text" class="form-control" name="owner_name" value="<%= business?.owner_name || '' %>" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">İşletme Sahibinin Soyadı</label>
+                    <input type="text" class="form-control" name="owner_surname" value="<%= business?.owner_surname || '' %>" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Vergi No</label>
+                    <input type="text" class="form-control" name="tax_number" value="<%= business?.tax_number || '' %>">
+                </div>
+                <div class="col-12">
+                    <label class="form-label">Adres</label>
+                    <textarea class="form-control" rows="4" name="address"><%= business?.address || '' %></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer d-flex gap-2">
+            <button class="btn btn-primary"><%= business ? 'Değişiklikleri Kaydet' : 'İşletmeyi Kaydet' %></button>
+            <a href="/admin/business" class="btn btn-light">İptal</a>
+        </div>
+    </form>
+</div>
